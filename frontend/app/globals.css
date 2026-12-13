@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Design tokens: neutral canvas, white surfaces, one blue accent (Linear / Vercel / Stripe style) */
+:root {
+  --canvas: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --hairline: #e5e7eb;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-hairline: var(--hairline);
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Numbers line up in KPIs and tables */
+  .tabular-nums,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One visible keyboard focus style everywhere */
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: #dbeafe;
+  }
+
+  /* Quiet scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+}
+
+/* Meeting: LiveKit mirrors only your own camera tile. Mirror every camera tile the same way, so
+   others see your video exactly as you see it yourself. Outside the layers so LiveKit's own
+   (unlayered) styles cannot override it. Shared screens are not mirrored. */
+.lk-participant-media-video[data-lk-source='camera'] {
+  transform: rotateY(180deg);
+}

@@ -1,0 +1,17 @@
+{
+  "classes": [
+    "angry",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "image_size": 256,
+  "output": "probabilities",
+  "input": "float32 [N,3,S,S] RGB 0-1; grayscale face crop replicated across RGB channels",
+  "face_detector": "face_detection_yunet_2023mar.onnx",
+  "face_margin": 0.2,
+  "grayscale_input": true,
+  "grayscale_inside_model": false
+}

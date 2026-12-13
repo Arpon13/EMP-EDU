@@ -1,0 +1,30 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+backend/db.sqlite3
+backend/staticfiles/
+backend/celerybeat-schedule*
+
+# Secrets / local env
+.env
+.env.local
+*.pem
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Trained models (large, user-supplied) - drop yours in backend/inference/models/
+backend/inference/models/*.onnx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Student face photos (first-seen expression snapshots) - private, never commit
+backend/media/
